@@ -3,550 +3,534 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Квиз «Туристическими тропами» 🌲</title>
+    <title>Своя игра · J-get Робинзон Крузо</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
         }
+
         body {
-            background: linear-gradient(145deg, #1e3c2c 0%, #2a5a3a 100%);
             min-height: 100vh;
+            background: linear-gradient(145deg, #1a3c2e 0%, #2a5e42 100%);
+            padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
         }
+
         .game-container {
-            max-width: 1100px;
+            max-width: 1200px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(4px);
+            background: rgba(255, 245, 225, 0.85);
+            backdrop-filter: blur(6px);
             border-radius: 60px 60px 40px 40px;
-            padding: 25px 20px 35px;
-            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 215, 140, 0.3);
+            padding: 28px 30px 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,215,140,0.6);
+            border: 2px solid #efc48c;
+            transition: 0.3s;
         }
-        h1 {
-            font-size: 2.8rem;
-            text-align: center;
-            color: #ffecce;
-            text-shadow: 0 4px 12px #1f3d2b;
-            letter-spacing: 2px;
-            font-weight: 600;
-            margin-bottom: 18px;
-            word-break: break-word;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
-        }
-        .reset-btn {
-            background: #d4a373;
-            border: none;
-            padding: 14px 32px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #1e2f24;
-            box-shadow: 0 6px 0 #7b5d3e;
-            cursor: pointer;
-            transition: 0.1s ease;
-            border: 1px solid #f8e0b0;
-        }
-        .reset-btn:active {
-            transform: translateY(5px);
-            box-shadow: 0 1px 0 #7b5d3e;
-        }
-        .reset-btn:hover {
-            background: #e4b889;
-        }
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .category-header {
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: #ffefd6;
-            background: #1e3a2a;
-            padding: 12px 0;
-            border-radius: 40px 40px 12px 12px;
-            box-shadow: inset 0 -4px 0 #0f1f16;
-            border-bottom: 3px solid #b48b5a;
-            text-shadow: 0 2px 3px #0f1f16;
-            letter-spacing: 0.3px;
-        }
-        .price-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .price-item {
-            background: #f7efe0;
-            border-radius: 20px;
-            padding: 16px 4px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: #1f3d2b;
-            box-shadow: 0 8px 0 #6f8b72, 0 6px 12px rgba(0,0,0,0.3);
-            cursor: pointer;
-            transition: 0.07s linear;
-            border: 1px solid #d8c29f;
-        }
-        .price-item:active {
-            transform: translateY(6px);
-            box-shadow: 0 2px 0 #4a684d;
-        }
-        .price-item.used {
-            opacity: 0.3;
-            filter: grayscale(0.8);
-            pointer-events: none;
-            box-shadow: 0 4px 0 #4a5f4a;
-            transform: translateY(4px);
-            background: #b9b09b;
-            color: #3d3d2b;
-        }
-        .question-panel {
-            background: #fcf5e8;
-            border-radius: 80px 80px 40px 40px;
-            padding: 25px 25px 30px;
-            margin-top: 15px;
-            box-shadow: inset 0 4px 12px rgba(0,0,0,0.2), 0 16px 30px rgba(0,0,0,0.5);
-            border: 1px solid #eaceac;
-            min-height: 200px;
-        }
-        .question-header {
+
+        /* шапка с названием лагеря */
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #2b4d33;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding: 0 10px 12px 10px;
+            border-bottom: 4px dashed #b68b5c;
+        }
+
+        .camp-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .camp-title h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f7d875, #f5b342);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .camp-title .badge {
+            background: #2e5a3b;
+            color: #f7e8c8;
+            padding: 8px 22px;
+            border-radius: 60px;
             font-weight: 600;
-            border-bottom: 2px dashed #b6905a;
-            padding-bottom: 10px;
-            flex-wrap: wrap;
+            font-size: 1.1rem;
+            border: 2px solid #f3c77b;
+            box-shadow: inset 0 -2px 0 #a77b44;
+            letter-spacing: 0.5px;
         }
-        .category-label {
-            background: #3b6b47;
-            color: #fcf3e0;
-            padding: 6px 24px;
-            border-radius: 60px;
-            font-size: 1rem;
-        }
-        .price-label {
-            background: #d4a373;
-            color: #1e2f24;
-            padding: 6px 24px;
-            border-radius: 60px;
-            font-weight: 700;
-        }
-        .question-text {
-            font-size: 1.7rem;
-            line-height: 1.4;
-            margin: 20px 0 18px;
-            color: #1b3523;
-            font-weight: 500;
-            padding: 0 8px;
-            min-height: 3.5rem;
-        }
-        .answer-area {
-            background: #e5dccd;
-            border-radius: 40px;
-            padding: 16px 24px;
-            margin: 12px 0 20px;
-            font-size: 1.4rem;
-            color: #1b2b1e;
-            border-left: 8px solid #b6905a;
-            min-height: 70px;
-            display: flex;
-            align-items: center;
-            box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
-            word-break: break-word;
-        }
-        /* Слайдер */
-        .slider-container {
-            margin: 16px 0 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-        .slider-image {
-            width: 280px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 24px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
-            border: 2px solid #d8c29f;
-        }
-        .slider-btn {
-            background: #3b6b47;
-            border: none;
-            color: white;
-            font-size: 2rem;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #1f3d2b;
-            transition: 0.07s;
-            font-weight: 700;
-        }
-        .slider-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 0px 0 #1f3d2b;
-        }
-        .slider-btn:disabled {
-            opacity: 0.3;
-            transform: translateY(4px);
-            box-shadow: 0 0px 0 #1f3d2b;
-            pointer-events: none;
-        }
-        .slider-indicator {
-            background: #2b4d33;
-            color: #f7efe0;
-            padding: 6px 18px;
+
+        .camp-sub {
+            background: #4a2f1b;
+            color: #f7e3b0;
+            padding: 8px 22px;
             border-radius: 40px;
             font-weight: 600;
             font-size: 1rem;
+            border: 1px solid #dba558;
+            box-shadow: 0 2px 0 #2d1c0e;
         }
-        .action-row {
-            display: flex;
-            justify-content: flex-end;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-top: 10px;
+
+        /* сетка вопросов */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 20px 0 30px;
         }
-        .show-btn, .back-btn {
-            border: none;
-            padding: 14px 34px;
-            border-radius: 60px;
+
+        .category-header {
+            background: #284f38;
+            color: #feeac2;
             font-weight: 700;
             font-size: 1.2rem;
-            cursor: pointer;
-            transition: 0.08s linear;
-            border: 1px solid #eaceac;
-        }
-        .show-btn {
-            background: #3b6b47;
-            color: white;
-            box-shadow: 0 8px 0 #1f3d2b;
-        }
-        .show-btn:active {
-            transform: translateY(6px);
-            box-shadow: 0 2px 0 #1f3d2b;
-        }
-        .show-btn:disabled {
-            opacity: 0.4;
-            transform: translateY(4px);
-            box-shadow: 0 4px 0 #1f3d2b;
-            pointer-events: none;
-        }
-        .back-btn {
-            background: #b6905a;
-            color: #1e2f24;
-            box-shadow: 0 8px 0 #7b5d3e;
-        }
-        .back-btn:active {
-            transform: translateY(6px);
-            box-shadow: 0 2px 0 #7b5d3e;
-        }
-        .footer-message {
-            margin-top: 16px;
             text-align: center;
-            color: #f1e2ca;
-            font-weight: 400;
+            padding: 14px 4px;
+            border-radius: 30px 30px 12px 12px;
+            text-shadow: 0 2px 0 #1c3526;
+            box-shadow: inset 0 -4px 0 #16422b, 0 6px 12px rgba(0,0,0,0.2);
+            letter-spacing: 0.3px;
+            word-break: break-word;
+            line-height: 1.2;
+            border: 1px solid #b48b54;
+        }
+
+        .cell {
+            background: #2d5a3d;
+            background-image: radial-gradient(circle at 20% 30%, #3e7752, #1f402c);
+            border-radius: 20px;
+            padding: 12px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: #f9e6b3;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #0f2b1d, 0 8px 16px rgba(0,0,0,0.4);
+            transition: 0.1s ease-in;
+            border: 1px solid #b79054;
+            text-shadow: 0 3px 0 #1d3f28;
             letter-spacing: 1px;
         }
-        @media (max-width: 760px) {
-            .category-grid, .price-grid { gap: 6px; }
-            .category-header { font-size: 0.7rem; padding: 8px 0; }
-            .price-item { font-size: 1rem; padding: 10px 0; }
+
+        .cell.used {
+            opacity: 0.4;
+            filter: grayscale(0.7);
+            pointer-events: none;
+            box-shadow: 0 4px 0 #0f2b1d;
+            transform: translateY(4px);
+            background: #2a4d33;
+            color: #aebba5;
+            text-shadow: none;
+        }
+
+        .cell:hover:not(.used) {
+            transform: scale(1.04);
+            background: #3f7f57;
+            box-shadow: 0 6px 0 #0f2b1d, 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .cell:active:not(.used) {
+            transform: scale(0.96);
+            box-shadow: 0 2px 0 #0f2b1d;
+        }
+
+        /* панель вопроса */
+        .question-panel {
+            background: #dac09a;
+            background: linear-gradient(135deg, #e7d4b0, #cbae7a);
+            border-radius: 60px 60px 40px 40px;
+            padding: 20px 30px;
+            margin: 10px 0 20px;
+            border: 3px solid #b4823e;
+            box-shadow: inset 0 0 0 2px #f2e2c0, 0 8px 0 #7a5b30;
+        }
+
+        .question-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #28200f;
+            min-height: 5rem;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: #fcf3e1;
+            border-radius: 50px;
+            border: 2px solid #b4823e;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 18px;
+            word-break: break-word;
+        }
+
+        .action-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            background: #f5d79c;
+            background: linear-gradient(145deg, #fbeba8, #eac47a);
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #2a3d24;
+            box-shadow: 0 7px 0 #9b7a47, 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: 0.07s linear;
+            border: 2px solid #f3d99b;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #9b7a47;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #7a5f31;
+            pointer-events: none;
+        }
+
+        .btn-answer {
+            background: #2b6e4b;
+            background: linear-gradient(145deg, #3f8f62, #1f5638);
+            color: #fcf3dd;
+            box-shadow: 0 7px 0 #0f3d25;
+            border-color: #68b583;
+        }
+
+        .btn-answer:active {
+            box-shadow: 0 2px 0 #0f3d25;
+        }
+
+        .btn-reset {
+            background: #8f6b44;
+            background: linear-gradient(145deg, #b58b5c, #7a5834);
+            color: #faf1d6;
+            box-shadow: 0 7px 0 #514129;
+            border-color: #cbad7a;
+        }
+
+        .status-badge {
+            background: #2f4d2e;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #efdaaa;
+            font-weight: 500;
+            border: 2px solid #bd9a62;
+        }
+
+        /* адаптив */
+        @media (max-width: 850px) {
+            .board { gap: 8px; }
+            .category-header { font-size: 0.9rem; padding: 10px 2px; }
+            .cell { font-size: 1.2rem; padding: 8px 0; }
             .question-text { font-size: 1.3rem; }
-            .answer-area { font-size: 1.1rem; }
-            .slider-image { width: 200px; height: 150px; }
-            .show-btn, .back-btn { padding: 10px 20px; font-size: 1rem; }
+        }
+        @media (max-width: 600px) {
+            .game-container { padding: 15px; }
+            .camp-title h1 { font-size: 1.8rem; }
+            .board { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+            .cell { font-size: 1rem; }
+            .btn { padding: 10px 18px; font-size: 1rem; }
+        }
+
+        /* анимация появления */
+        .fade-pop {
+            animation: pop 0.25s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pulse-glow {
+            animation: glow 1.2s ease-in-out;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 0 0 #f7d875; }
+            50% { box-shadow: 0 0 30px 12px #f7d875; }
+            100% { box-shadow: 0 0 0 0 #f7d875; }
         }
     </style>
 </head>
 <body>
 <div class="game-container">
-    <h1>🏕️ КВИЗ</h1>
-    <div class="top-bar">
-        <button class="reset-btn" id="resetGameBtn">⟳ ОБНОВИТЬ</button>
+    <!-- ШАПКА с J-get и Робинзон Крузо -->
+    <div class="header">
+        <div class="camp-title">
+            <h1>🏕️ J-get</h1>
+            <span class="badge">Робинзон Крузо</span>
+        </div>
+        <div class="camp-sub">
+            ⭐ Татарстан · походы
+        </div>
     </div>
-    <div class="category-grid" id="categoryHeaders">
-        <div class="category-header">Что возьмём с собой?</div>
-        <div class="category-header">Родной край</div>
-        <div class="category-header">Сказочный мир</div>
-        <div class="category-header">Юный турист</div>
-        <div class="category-header">Всё о природе</div>
-    </div>
-    <div class="price-grid" id="priceGrid"></div>
+
+    <!-- игровая доска 5x5 -->
+    <div class="board" id="boardContainer"></div>
+
+    <!-- панель вопроса -->
     <div class="question-panel" id="questionPanel">
-        <div class="question-header">
-            <span class="category-label" id="currentCategoryLabel">Категория</span>
-            <span class="price-label" id="currentPriceLabel">100</span>
-        </div>
-        <div class="question-text" id="questionText">Выберите вопрос</div>
-        <div class="answer-area" id="answerArea">👀 Ответ появится здесь</div>
-        <div class="slider-container" id="sliderContainer" style="display:none;">
-            <button class="slider-btn" id="sliderPrev">◀</button>
-            <img class="slider-image" id="sliderImage" src="" alt="иллюстрация">
-            <button class="slider-btn" id="sliderNext">▶</button>
-            <span class="slider-indicator" id="sliderIndicator">1/1</span>
-        </div>
-        <div class="action-row">
-            <button class="show-btn" id="showAnswerBtn">📖 ПОКАЗАТЬ ОТВЕТ</button>
-            <button class="back-btn" id="backToGridBtn">⬅ НАЗАД</button>
+        <div class="question-text" id="questionText">🌲 Выберите вопрос на доске!</div>
+        <div class="action-area">
+            <button class="btn" id="showAnswerBtn">🔍 Показать ответ</button>
+            <button class="btn btn-reset" id="resetGameBtn">🔄 Сброс игры</button>
+            <span class="status-badge" id="progressStatus">0 / 25</span>
         </div>
     </div>
-    <div class="footer-message">✧ выберите ячейку ✧</div>
 </div>
+
 <script>
     (function() {
-        // -------------------------------------------------------------
-        // БАЗА ДАННЫХ С КАРТИНКАМИ
-        // -------------------------------------------------------------
-        const QUESTIONS = [
-            // 0. Что возьмём с собой в поход?
-            { category: 0, price: 100, question: "Это твой походный дом, спать тепло, уютно в нем.", answer: "Палатка", image: "https://picsum.photos/seed/tent/400/300" },
-            { category: 0, price: 200, question: "Все кастрюли с чайниками наш рюкзак вместить не смог. Суп сварганить и чаек нам поможет …", answer: "Котелок", image: "https://picsum.photos/seed/pot/400/300" },
-            { category: 0, price: 300, question: "Чем грести мы можем? Ложкой, сковородкой, поварешкой. Тем вот крупно повезло, у кого в руке …", answer: "Весло", image: "https://picsum.photos/seed/oar/400/300" },
-            { category: 0, price: 400, question: "За тобою он плетется, Хоть на месте остается.", answer: "След", image: "https://picsum.photos/seed/footprint/400/300" },
-            { category: 0, price: 500, question: "Назовите 5 вещей, которые мы берём в поход", answer: "Спальник, карта, рюкзак, аптечка, коврик", images: [
-                "https://picsum.photos/seed/sleepingbag/400/300",
-                "https://picsum.photos/seed/map/400/300",
-                "https://picsum.photos/seed/backpack/400/300",
-                "https://picsum.photos/seed/firstaid/400/300",
-                "https://picsum.photos/seed/mat/400/300"
-            ]},
-
-            // 1. Родной край
-            { category: 1, price: 100, question: "В какой день мы отмечаем День Республики?", answer: "11 мая – День Республики", image: "https://picsum.photos/seed/flag/400/300" },
-            { category: 1, price: 200, question: "Появление на карте мира Донецка неразрывно связано с деятельностью одного британского предпринимателя. Назовите его.", answer: "Джон Джеймс Юз", image: "https://picsum.photos/seed/hughes/400/300" },
-            { category: 1, price: 300, question: "Это ископаемое называют «чёрным золотом» и главным богатством Донбасса!", answer: "Уголь", image: "https://picsum.photos/seed/coal/400/300" },
-            { category: 1, price: 400, question: "Назовите первые 4 строки гимна ДНР", answer: "Великий Донбасс – честь и гордость народа...", image: "https://picsum.photos/seed/anthem/400/300" },
-            { category: 1, price: 500, question: "Что символизируют цвета флага ДНР? (чёрный, синий, красный)", answer: "Чёрный — земля и уголь, Синий — дух народа, Красный — кровь", image: "https://picsum.photos/seed/flagdnr/400/300" },
-
-            // 2. Сказочный мир
-            { category: 2, price: 100, question: "Кто говорил: 'Свет мой, зеркальце, скажи...'?", answer: "Царица-мачеха", image: "https://picsum.photos/seed/queen/400/300" },
-            { category: 2, price: 200, question: "Кто ходил по цепи кругом в сказке Пушкина?", answer: "Кот", image: "https://picsum.photos/seed/cat/400/300" },
-            { category: 2, price: 300, question: "Кто вышел из моря вместе с 33-мя богатырями?", answer: "Дядька Черномор", image: "https://picsum.photos/seed/blacksea/400/300" },
-            { category: 2, price: 400, question: "Что сделал старик, когда поймал золотую рыбку?", answer: "Отпустил в море", image: "https://picsum.photos/seed/fish/400/300" },
-            { category: 2, price: 500, question: "Из какой сказки предметы: яблоко, веревка, зеркало, золотой орех?", answer: "Яблоко, зеркало — «Мертвая царевна», веревка — «О попе», орех — «Царь Салтан»", image: "https://picsum.photos/seed/fairytale/400/300" },
-
-            // 3. Юный турист
-            { category: 3, price: 100, question: "Назовите 5 видов туристического костра", answer: "Шалаш, колодец, тайга, звезда, нодья", image: "https://picsum.photos/seed/fire/400/300" },
-            { category: 3, price: 200, question: "Какие виды активного туризма бывают?", answer: "Пешеходный, водный, лыжный, горный", images: [
-                "https://picsum.photos/seed/hiking/400/300",
-                "https://picsum.photos/seed/water/400/300",
-                "https://picsum.photos/seed/ski/400/300",
-                "https://picsum.photos/seed/mountain/400/300"
-            ]},
-            { category: 3, price: 300, question: "Почему сухие дрова горят лучше, чем сырые?", answer: "В сырых дровах много воды, часть тепла уходит на испарение", image: "https://picsum.photos/seed/wood/400/300" },
-            { category: 3, price: 400, question: "Соотнесите узлы с названиями (из картинки)", answer: "1-Грейпвайн, 2-Встречный, 3-Встречная восьмерка, 4-Прямой", image: "https://picsum.photos/seed/knots/400/300" },
-            { category: 3, price: 500, question: "Назовите признаки артериального кровотечения.", answer: "Ярко-красная кровь, пульсирующая струя, интенсивное", image: "https://picsum.photos/seed/bleeding/400/300" },
-
-            // 4. Всё о природе
-            { category: 4, price: 100, question: "На какой стороне света растет мох?", answer: "На северной", image: "https://picsum.photos/seed/moss/400/300" },
-            { category: 4, price: 200, question: "Выберите съедобные грибы из списка", answer: "Подосиновик, подберёзовик, сморчок, вёшенка, шампиньон", images: [
-                "https://picsum.photos/seed/boletus/400/300",
-                "https://picsum.photos/seed/birchmushroom/400/300",
-                "https://picsum.photos/seed/morel/400/300",
-                "https://picsum.photos/seed/oyster/400/300",
-                "https://picsum.photos/seed/champignon/400/300"
-            ]},
-            { category: 4, price: 300, question: "Назовите правила поведения в лесу.", answer: "Не шуметь, не ломать ветки, тушить костёр, убирать мусор", image: "https://picsum.photos/seed/forestrules/400/300" },
-            { category: 4, price: 400, question: "Перечислите 5 лекарственных растений.", answer: "Одуванчик, берёза, смородина, подорожник, ромашка", images: [
-                "https://picsum.photos/seed/dandelion/400/300",
-                "https://picsum.photos/seed/birch/400/300",
-                "https://picsum.photos/seed/currant/400/300",
-                "https://picsum.photos/seed/plantain/400/300",
-                "https://picsum.photos/seed/chamomile/400/300"
-            ]},
-            { category: 4, price: 500, question: "Назовите ещё 3 лекарственных растения.", answer: "Зверобой, мята, шиповник", images: [
-                "https://picsum.photos/seed/stjohnswort/400/300",
-                "https://picsum.photos/seed/mint/400/300",
-                "https://picsum.photos/seed/rosehip/400/300"
-            ]}
+        // --------------------------------------------------------------
+        //  КАТЕГОРИИ И ВОПРОСЫ (5 категорий × 5 вопросов)
+        // --------------------------------------------------------------
+        const CATEGORIES = [
+            {
+                name: '🏔️ Походы и туризм',
+                questions: [
+                    { q: 'Как называется спальный мешок в походе?', a: 'Спальник' },
+                    { q: 'Какой прибор помогает не сбиться с пути?', a: 'Компас' },
+                    { q: 'Что используют для разведения огня в лесу?', a: 'Спички / зажигалка' },
+                    { q: 'Как называется укрытие из веток и ткани?', a: 'Палатка' },
+                    { q: 'Что обязательно брать с собой в поход для воды?', a: 'Фляжку / бутылку' }
+                ]
+            },
+            {
+                name: '🌿 Родной край · Татарстан',
+                questions: [
+                    { q: 'Столица Татарстана?', a: 'Казань' },
+                    { q: 'Какая река протекает через Казань?', a: 'Волга' },
+                    { q: 'Как называется древний город-крепость в Казани?', a: 'Казанский кремль' },
+                    { q: 'Национальное блюдо татар, треугольник с мясом?', a: 'Эчпочмак' },
+                    { q: 'Как называется озеро в Татарстане, где добывают лечебную грязь?', a: 'Голубое озеро' }
+                ]
+            },
+            {
+                name: '⛺ J-get · Робинзон Крузо',
+                questions: [
+                    { q: 'В каком году основан лагерь J-get?', a: '2014' },
+                    { q: 'В каких городах есть лагеря J-get? (назовите один)', a: 'Казань, Москва, Сочи' },
+                    { q: 'Как называется смена, где дети становятся Робинзонами?', a: 'Робинзон Крузо' },
+                    { q: 'Какой девиз у J-get?', a: 'Быть собой, открывать мир' },
+                    { q: 'Что получает каждый участник лагеря J-get?', a: 'Браслет / мерч / грамоту' }
+                ]
+            },
+            {
+                name: '🐻 Природа и животные',
+                questions: [
+                    { q: 'Какой зверь чаще всего встречается в лесах Татарстана?', a: 'Лось / кабан' },
+                    { q: 'Какая птица является символом леса?', a: 'Дятел' },
+                    { q: 'Что едят медведи? (всеядны)', a: 'Ягоды, рыбу, мёд' },
+                    { q: 'Как называется дом бобра?', a: 'Хатка' },
+                    { q: 'Какого цвета ядовитые грибы чаще всего?', a: 'Яркие (красный, жёлтый)' }
+                ]
+            },
+            {
+                name: '🔥 Выживание в лесу',
+                questions: [
+                    { q: 'Что нужно сделать в первую очередь при потере ориентиров?', a: 'Остановиться и успокоиться' },
+                    { q: 'Как развести огонь без спичек?', a: 'Трение / линза' },
+                    { q: 'Какой напиток можно сделать из хвои?', a: 'Хвойный чай' },
+                    { q: 'Что обозначает сигнал «SOS»?', a: 'Спасите наши души' },
+                    { q: 'Как защитить еду от лесных зверей?', a: 'Подвесить на дерево' }
+                ]
+            }
         ];
 
-        // -------------------------------------------------------------
-        // СОСТОЯНИЕ
-        // -------------------------------------------------------------
-        let usedSet = new Set();
-        let currentQuestion = null;
-        let isAnswerShown = false;
-        let sliderIndex = 0;
-        let sliderImages = [];
+        // --------------------------------------------------------------
+        //  СОСТОЯНИЕ
+        // --------------------------------------------------------------
+        const totalCells = 25;
+        let usedCells = new Array(totalCells).fill(false);     // индексы 0..24
+        // текущий выбранный индекс (вопрос)
+        let currentIndex = null;          // null если не выбран
+        let answerRevealed = false;       // показан ли ответ для текущего вопроса
 
-        const priceGrid = document.getElementById('priceGrid');
+        const boardEl = document.getElementById('boardContainer');
         const questionText = document.getElementById('questionText');
-        const answerArea = document.getElementById('answerArea');
-        const currentCategoryLabel = document.getElementById('currentCategoryLabel');
-        const currentPriceLabel = document.getElementById('currentPriceLabel');
         const showAnswerBtn = document.getElementById('showAnswerBtn');
-        const backBtn = document.getElementById('backToGridBtn');
         const resetBtn = document.getElementById('resetGameBtn');
-        const sliderContainer = document.getElementById('sliderContainer');
-        const sliderImage = document.getElementById('sliderImage');
-        const sliderPrev = document.getElementById('sliderPrev');
-        const sliderNext = document.getElementById('sliderNext');
-        const sliderIndicator = document.getElementById('sliderIndicator');
+        const progressSpan = document.getElementById('progressStatus');
 
-        // -------------------------------------------------------------
-        // ФУНКЦИИ
-        // -------------------------------------------------------------
-        function buildGrid() {
-            priceGrid.innerHTML = '';
-            const prices = [100, 200, 300, 400, 500];
-            for (let cat = 0; cat < 5; cat++) {
-                for (let pIdx = 0; pIdx < prices.length; pIdx++) {
-                    const price = prices[pIdx];
-                    const key = `${cat}-${price}`;
+        // --------------------------------------------------------------
+        //  ОТРИСОВКА ДОСКИ
+        // --------------------------------------------------------------
+        function renderBoard() {
+            boardEl.innerHTML = '';
+            // заголовки категорий (5 столбцов)
+            for (let col = 0; col < 5; col++) {
+                const header = document.createElement('div');
+                header.className = 'category-header';
+                header.textContent = CATEGORIES[col].name;
+                boardEl.appendChild(header);
+            }
+            // строки вопросов (5 рядов) 
+            // стоимость: 100, 200, 300, 400, 500  (индекс строки 0..4)
+            const costs = [100, 200, 300, 400, 500];
+            for (let row = 0; row < 5; row++) {
+                for (let col = 0; col < 5; col++) {
+                    const idx = row * 5 + col;
                     const cell = document.createElement('div');
-                    cell.className = 'price-item';
-                    if (usedSet.has(key)) cell.classList.add('used');
-                    cell.textContent = price;
-                    cell.dataset.category = cat;
-                    cell.dataset.price = price;
-                    cell.dataset.key = key;
+                    cell.className = 'cell';
+                    if (usedCells[idx]) cell.classList.add('used');
+                    cell.textContent = costs[row];
+                    cell.dataset.index = idx;
+                    cell.dataset.col = col;
+                    cell.dataset.row = row;
                     cell.addEventListener('click', onCellClick);
-                    priceGrid.appendChild(cell);
+                    boardEl.appendChild(cell);
                 }
             }
+            updateProgress();
         }
 
+        // --------------------------------------------------------------
+        //  ОБРАБОТЧИК КЛИКА ПО ЯЧЕЙКЕ
+        // --------------------------------------------------------------
         function onCellClick(e) {
             const cell = e.currentTarget;
-            if (cell.classList.contains('used')) return;
-            if (isAnswerShown && currentQuestion) {
-                alert('Сначала вернитесь к вопросам (кнопка "Назад")');
-                return;
-            }
-            const cat = parseInt(cell.dataset.category);
-            const price = parseInt(cell.dataset.price);
-            const q = QUESTIONS.find(q => q.category === cat && q.price === price);
-            if (!q) return;
+            const idx = Number(cell.dataset.index);
+            if (usedCells[idx]) return; // уже использован
 
-            currentQuestion = q;
-            isAnswerShown = false;
-            sliderIndex = 0;
-            questionText.textContent = q.question;
-            answerArea.textContent = '👀 Нажмите «Показать ответ»';
-            currentCategoryLabel.textContent = getCategoryName(cat);
-            currentPriceLabel.textContent = price;
-            sliderContainer.style.display = 'none';
+            // отметить текущий вопрос
+            currentIndex = idx;
+            answerRevealed = false;
+
+            const col = Number(cell.dataset.col);
+            const row = Number(cell.dataset.row);
+            const questionData = CATEGORIES[col].questions[row];
+
+            // отображаем вопрос
+            questionText.textContent = `❓ ${questionData.q}`;
+            // сбросим кнопку "показать ответ"
             showAnswerBtn.disabled = false;
-            backBtn.disabled = false;
+            // добавим анимацию
+            questionText.classList.remove('fade-pop', 'pulse-glow');
+            void questionText.offsetWidth;
+            questionText.classList.add('fade-pop');
+
+            // подсветка ячейки (визуально)
+            document.querySelectorAll('.cell').forEach(el => el.classList.remove('pulse-glow'));
+            cell.classList.add('pulse-glow');
+
+            // убираем старые данные ответа, если были
+            // (ответ пока не показываем)
         }
 
-        function getCategoryName(catIndex) {
-            const names = ['Что возьмём с собой?', 'Родной край', 'Сказочный мир', 'Юный турист', 'Всё о природе'];
-            return names[catIndex] || 'Категория';
-        }
-
+        // --------------------------------------------------------------
+        //  ПОКАЗАТЬ ОТВЕТ
+        // --------------------------------------------------------------
         function showAnswer() {
-            if (!currentQuestion || isAnswerShown) return;
-            const key = `${currentQuestion.category}-${currentQuestion.price}`;
-            if (!usedSet.has(key)) {
-                usedSet.add(key);
-                updateGridAfterUse(key);
-            }
-            answerArea.textContent = currentQuestion.answer;
-            isAnswerShown = true;
-            showAnswerBtn.disabled = true;
-
-            // Показываем картинки
-            if (currentQuestion.images && currentQuestion.images.length > 0) {
-                sliderImages = currentQuestion.images;
-                sliderContainer.style.display = 'flex';
-                renderSlider();
-            } else if (currentQuestion.image) {
-                sliderImages = [currentQuestion.image];
-                sliderContainer.style.display = 'flex';
-                renderSlider();
-            } else {
-                sliderContainer.style.display = 'none';
-            }
-        }
-
-        function renderSlider() {
-            if (!sliderImages || sliderImages.length === 0) {
-                sliderContainer.style.display = 'none';
+            if (currentIndex === null) {
+                // если нет активного вопроса, предложим выбрать
+                questionText.textContent = '🌿 Сначала выберите вопрос на доске!';
                 return;
             }
-            sliderImage.src = sliderImages[sliderIndex];
-            sliderIndicator.textContent = `${sliderIndex+1}/${sliderImages.length}`;
-            sliderPrev.disabled = (sliderIndex === 0);
-            sliderNext.disabled = (sliderIndex === sliderImages.length - 1);
+            if (usedCells[currentIndex]) {
+                // на всякий случай
+                questionText.textContent = '⛔ Этот вопрос уже использован. Выберите другой.';
+                return;
+            }
+
+            const col = Math.floor(currentIndex / 5) % 5; // столбец
+            const row = currentIndex % 5;  // строка (0..4)
+            const questionData = CATEGORIES[col].questions[row];
+
+            // если ответ уже показан, можно показать ещё раз (но кнопка не disabled)
+            if (!answerRevealed) {
+                // первый раз показываем ответ — помечаем вопрос как использованный
+                usedCells[currentIndex] = true;
+                answerRevealed = true;
+
+                // обновить доску (закрасить ячейку)
+                renderBoard();
+
+                // показать ответ в вопросе
+                questionText.textContent = `✅ ${questionData.a}`;
+                questionText.classList.remove('fade-pop');
+                void questionText.offsetWidth;
+                questionText.classList.add('fade-pop');
+
+                // отключаем кнопку "показать ответ" (т.к. вопрос уже использован)
+                showAnswerBtn.disabled = true;
+
+                // снять подсветку с ячейки
+                document.querySelectorAll('.cell').forEach(el => el.classList.remove('pulse-glow'));
+
+                // обновить прогресс
+                updateProgress();
+            } else {
+                // если по какой-то причине ответ уже показан, но ячейка не использована? (защита)
+                // просто покажем ответ
+                questionText.textContent = `✅ ${questionData.a}`;
+            }
         }
 
-        function updateGridAfterUse(key) {
-            document.querySelectorAll('.price-item').forEach(cell => {
-                if (cell.dataset.key === key) cell.classList.add('used');
-            });
+        // --------------------------------------------------------------
+        //  ОБНОВЛЕНИЕ ПРОГРЕССА
+        // --------------------------------------------------------------
+        function updateProgress() {
+            const usedCount = usedCells.filter(v => v === true).length;
+            progressSpan.textContent = `${usedCount} / ${totalCells}`;
+            if (usedCount === totalCells) {
+                questionText.textContent = '🎉 Поздравляем! Вы прошли всю игру! 🎉';
+                showAnswerBtn.disabled = true;
+            }
         }
 
-        function backToGrid() {
-            resetPanelToDefault();
-            currentQuestion = null;
-            isAnswerShown = false;
-            showAnswerBtn.disabled = false;
-            sliderContainer.style.display = 'none';
-        }
-
-        function resetPanelToDefault() {
-            questionText.textContent = 'Выберите вопрос из сетки выше';
-            answerArea.textContent = '👀 Ответ появится здесь';
-            currentCategoryLabel.textContent = 'Категория';
-            currentPriceLabel.textContent = '—';
-            showAnswerBtn.disabled = true;
-            sliderContainer.style.display = 'none';
-        }
-
+        // --------------------------------------------------------------
+        //  СБРОС ИГРЫ
+        // --------------------------------------------------------------
         function resetGame() {
-            usedSet.clear();
-            currentQuestion = null;
-            isAnswerShown = false;
-            showAnswerBtn.disabled = true;
-            sliderContainer.style.display = 'none';
-            buildGrid();
-            resetPanelToDefault();
-            backBtn.disabled = false;
+            usedCells = new Array(totalCells).fill(false);
+            currentIndex = null;
+            answerRevealed = false;
+            showAnswerBtn.disabled = false;
+            renderBoard();
+            questionText.textContent = '🌲 Выберите вопрос на доске!';
+            document.querySelectorAll('.cell').forEach(el => el.classList.remove('pulse-glow'));
+            updateProgress();
         }
 
-        // -------------------------------------------------------------
-        // ИНИЦИАЛИЗАЦИЯ
-        // -------------------------------------------------------------
-        function init() {
-            buildGrid();
-            resetPanelToDefault();
-            showAnswerBtn.disabled = true;
+        // --------------------------------------------------------------
+        //  ИНИЦИАЛИЗАЦИЯ
+        // --------------------------------------------------------------
+        renderBoard();
+        // стартовое сообщение
+        questionText.textContent = '🌲 Выберите вопрос на доске!';
+        showAnswerBtn.addEventListener('click', showAnswer);
+        resetBtn.addEventListener('click', resetGame);
 
-            showAnswerBtn.addEventListener('click', showAnswer);
-            backBtn.addEventListener('click', backToGrid);
-            resetBtn.addEventListener('click', resetGame);
+        // дополнительно: если кликнуть на "показать ответ" без выбранного вопроса
+        // уже обработано в showAnswer
 
-            sliderPrev.addEventListener('click', () => {
-                if (sliderIndex > 0) { sliderIndex--; renderSlider(); }
-            });
-            sliderNext.addEventListener('click', () => {
-                if (sliderIndex < sliderImages.length - 1) { sliderIndex++; renderSlider(); }
-            });
-        }
-        init();
+        // При загрузке, если все вопросы использованы (неактуально)
+        updateProgress();
     })();
 </script>
+
 </body>
 </html>
