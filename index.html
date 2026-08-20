@@ -33,7 +33,6 @@
             transition: 0.3s;
         }
 
-        /* шапка с названием лагеря */
         .header {
             display: flex;
             justify-content: space-between;
@@ -84,7 +83,6 @@
             box-shadow: 0 2px 0 #2d1c0e;
         }
 
-        /* сетка вопросов */
         .board {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -147,7 +145,6 @@
             box-shadow: 0 2px 0 #0f2b1d;
         }
 
-        /* панель вопроса */
         .question-panel {
             background: #dac09a;
             background: linear-gradient(135deg, #e7d4b0, #cbae7a);
@@ -242,7 +239,6 @@
             border: 2px solid #bd9a62;
         }
 
-        /* адаптив */
         @media (max-width: 850px) {
             .board { gap: 8px; }
             .category-header { font-size: 0.9rem; padding: 10px 2px; }
@@ -257,7 +253,6 @@
             .btn { padding: 10px 18px; font-size: 1rem; }
         }
 
-        /* анимация появления */
         .fade-pop {
             animation: pop 0.25s ease;
         }
@@ -277,7 +272,6 @@
 </head>
 <body>
 <div class="game-container">
-    <!-- ШАПКА с J-get и Робинзон Крузо -->
     <div class="header">
         <div class="camp-title">
             <h1>🏕️ J-get</h1>
@@ -288,10 +282,8 @@
         </div>
     </div>
 
-    <!-- игровая доска 5x5 -->
     <div class="board" id="boardContainer"></div>
 
-    <!-- панель вопроса -->
     <div class="question-panel" id="questionPanel">
         <div class="question-text" id="questionText">🌲 Выберите вопрос на доске!</div>
         <div class="action-area">
@@ -306,6 +298,7 @@
     (function() {
         // --------------------------------------------------------------
         //  КАТЕГОРИИ И ВОПРОСЫ (5 категорий × 5 вопросов)
+        //  Теперь вопрос и ответ строго на одной позиции в массиве
         // --------------------------------------------------------------
         const CATEGORIES = [
             {
@@ -364,10 +357,9 @@
         //  СОСТОЯНИЕ
         // --------------------------------------------------------------
         const totalCells = 25;
-        let usedCells = new Array(totalCells).fill(false);     // индексы 0..24
-        // текущий выбранный индекс (вопрос)
-        let currentIndex = null;          // null если не выбран
-        let answerRevealed = false;       // показан ли ответ для текущего вопроса
+        let usedCells = new Array(totalCells).fill(false);
+        let currentIndex = null;
+        let answerRevealed = false;
 
         const boardEl = document.getElementById('boardContainer');
         const questionText = document.getElementById('questionText');
@@ -376,19 +368,27 @@
         const progressSpan = document.getElementById('progressStatus');
 
         // --------------------------------------------------------------
+        //  ПОЛУЧИТЬ ВОПРОС ПО ИНДЕКСУ (0..24)
+        // --------------------------------------------------------------
+        function getQuestionByIndex(index) {
+            const col = index % 5;          // столбец (категория)
+            const row = Math.floor(index / 5); // строка (стоимость: 0=100, 1=200, ...)
+            return CATEGORIES[col].questions[row];
+        }
+
+        // --------------------------------------------------------------
         //  ОТРИСОВКА ДОСКИ
         // --------------------------------------------------------------
         function renderBoard() {
             boardEl.innerHTML = '';
-            // заголовки категорий (5 столбцов)
+            // Заголовки категорий
             for (let col = 0; col < 5; col++) {
                 const header = document.createElement('div');
                 header.className = 'category-header';
                 header.textContent = CATEGORIES[col].name;
                 boardEl.appendChild(header);
             }
-            // строки вопросов (5 рядов) 
-            // стоимость: 100, 200, 300, 400, 500  (индекс строки 0..4)
+            // Вопросы: 5 строк (100, 200, 300, 400, 500)
             const costs = [100, 200, 300, 400, 500];
             for (let row = 0; row < 5; row++) {
                 for (let col = 0; col < 5; col++) {
@@ -398,8 +398,6 @@
                     if (usedCells[idx]) cell.classList.add('used');
                     cell.textContent = costs[row];
                     cell.dataset.index = idx;
-                    cell.dataset.col = col;
-                    cell.dataset.row = row;
                     cell.addEventListener('click', onCellClick);
                     boardEl.appendChild(cell);
                 }
@@ -413,31 +411,21 @@
         function onCellClick(e) {
             const cell = e.currentTarget;
             const idx = Number(cell.dataset.index);
-            if (usedCells[idx]) return; // уже использован
+            if (usedCells[idx]) return;
 
-            // отметить текущий вопрос
             currentIndex = idx;
             answerRevealed = false;
 
-            const col = Number(cell.dataset.col);
-            const row = Number(cell.dataset.row);
-            const questionData = CATEGORIES[col].questions[row];
-
-            // отображаем вопрос
+            const questionData = getQuestionByIndex(idx);
             questionText.textContent = `❓ ${questionData.q}`;
-            // сбросим кнопку "показать ответ"
             showAnswerBtn.disabled = false;
-            // добавим анимацию
+
             questionText.classList.remove('fade-pop', 'pulse-glow');
             void questionText.offsetWidth;
             questionText.classList.add('fade-pop');
 
-            // подсветка ячейки (визуально)
             document.querySelectorAll('.cell').forEach(el => el.classList.remove('pulse-glow'));
             cell.classList.add('pulse-glow');
-
-            // убираем старые данные ответа, если были
-            // (ответ пока не показываем)
         }
 
         // --------------------------------------------------------------
@@ -445,46 +433,32 @@
         // --------------------------------------------------------------
         function showAnswer() {
             if (currentIndex === null) {
-                // если нет активного вопроса, предложим выбрать
                 questionText.textContent = '🌿 Сначала выберите вопрос на доске!';
                 return;
             }
             if (usedCells[currentIndex]) {
-                // на всякий случай
                 questionText.textContent = '⛔ Этот вопрос уже использован. Выберите другой.';
                 return;
             }
 
-            const col = Math.floor(currentIndex / 5) % 5; // столбец
-            const row = currentIndex % 5;  // строка (0..4)
-            const questionData = CATEGORIES[col].questions[row];
+            const questionData = getQuestionByIndex(currentIndex);
 
-            // если ответ уже показан, можно показать ещё раз (но кнопка не disabled)
             if (!answerRevealed) {
-                // первый раз показываем ответ — помечаем вопрос как использованный
                 usedCells[currentIndex] = true;
                 answerRevealed = true;
 
-                // обновить доску (закрасить ячейку)
                 renderBoard();
 
-                // показать ответ в вопросе
                 questionText.textContent = `✅ ${questionData.a}`;
                 questionText.classList.remove('fade-pop');
                 void questionText.offsetWidth;
                 questionText.classList.add('fade-pop');
 
-                // отключаем кнопку "показать ответ" (т.к. вопрос уже использован)
                 showAnswerBtn.disabled = true;
-
-                // снять подсветку с ячейки
                 document.querySelectorAll('.cell').forEach(el => el.classList.remove('pulse-glow'));
 
-                // обновить прогресс
                 updateProgress();
             } else {
-                // если по какой-то причине ответ уже показан, но ячейка не использована? (защита)
-                // просто покажем ответ
                 questionText.textContent = `✅ ${questionData.a}`;
             }
         }
@@ -519,15 +493,9 @@
         //  ИНИЦИАЛИЗАЦИЯ
         // --------------------------------------------------------------
         renderBoard();
-        // стартовое сообщение
         questionText.textContent = '🌲 Выберите вопрос на доске!';
         showAnswerBtn.addEventListener('click', showAnswer);
         resetBtn.addEventListener('click', resetGame);
-
-        // дополнительно: если кликнуть на "показать ответ" без выбранного вопроса
-        // уже обработано в showAnswer
-
-        // При загрузке, если все вопросы использованы (неактуально)
         updateProgress();
     })();
 </script>
