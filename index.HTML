@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квиз «Туристическими тропами»</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #1e3c2c 0%, #2a5a3a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .game-container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 25px 40px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 215, 140, 0.3);
+        }
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            color: #ffecce;
+            text-shadow: 0 4px 12px #1f3d2b;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            word-break: break-word;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        .reset-btn {
+            background: #d4a373;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1e2f24;
+            box-shadow: 0 6px 0 #7b5d3e;
+            cursor: pointer;
+            transition: 0.1s ease;
+            letter-spacing: 1px;
+            border: 1px solid #f8e0b0;
+        }
+        .reset-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #7b5d3e;
+        }
+        .reset-btn:hover {
+            background: #e4b889;
+        }
+
+        /* сетка категорий */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .category-header {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #ffefd6;
+            background: #1e3a2a;
+            padding: 14px 0;
+            border-radius: 40px 40px 12px 12px;
+            box-shadow: inset 0 -4px 0 #0f1f16;
+            border-bottom: 3px solid #b48b5a;
+            text-shadow: 0 2px 3px #0f1f16;
+            letter-spacing: 0.5px;
+        }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+        .price-item {
+            background: #f7efe0;
+            border-radius: 20px;
+            padding: 18px 6px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #1f3d2b;
+            box-shadow: 0 8px 0 #6f8b72, 0 6px 12px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: 0.07s linear;
+            border: 1px solid #d8c29f;
+            letter-spacing: 1px;
+        }
+        .price-item:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #4a684d;
+        }
+        .price-item.used {
+            opacity: 0.3;
+            filter: grayscale(0.8);
+            pointer-events: none;
+            box-shadow: 0 4px 0 #4a5f4a;
+            transform: translateY(4px);
+            background: #b9b09b;
+            color: #3d3d2b;
+        }
+        .price-item.used:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #4a5f4a;
+        }
+        /* карточка вопроса */
+        .question-panel {
+            background: #fcf5e8;
+            border-radius: 80px 80px 40px 40px;
+            padding: 30px 30px 40px;
+            margin-top: 20px;
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.2), 0 16px 30px rgba(0,0,0,0.5);
+            border: 1px solid #eaceac;
+            min-height: 200px;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #2b4d33;
+            font-weight: 600;
+            border-bottom: 2px dashed #b6905a;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .category-label {
+            background: #3b6b47;
+            color: #fcf3e0;
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        .price-label {
+            background: #d4a373;
+            color: #1e2f24;
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .question-text {
+            font-size: 1.9rem;
+            line-height: 1.4;
+            margin: 30px 0 25px;
+            color: #1b3523;
+            font-weight: 500;
+            padding: 0 12px;
+            min-height: 4rem;
+        }
+        .answer-area {
+            background: #e5dccd;
+            border-radius: 50px;
+            padding: 18px 28px;
+            margin: 18px 0 28px;
+            font-size: 1.5rem;
+            color: #1b2b1e;
+            border-left: 8px solid #b6905a;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+            word-break: break-word;
+        }
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .show-btn {
+            background: #3b6b47;
+            border: none;
+            padding: 18px 44px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: white;
+            box-shadow: 0 8px 0 #1f3d2b;
+            cursor: pointer;
+            transition: 0.08s linear;
+            letter-spacing: 1.5px;
+            border: 1px solid #7fa882;
+        }
+        .show-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #1f3d2b;
+        }
+        .show-btn:disabled {
+            opacity: 0.4;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #1f3d2b;
+            pointer-events: none;
+        }
+        .back-btn {
+            background: #b6905a;
+            border: none;
+            padding: 18px 44px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1e2f24;
+            box-shadow: 0 8px 0 #7b5d3e;
+            cursor: pointer;
+            transition: 0.08s linear;
+            border: 1px solid #eaceac;
+        }
+        .back-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #7b5d3e;
+        }
+        .back-btn:disabled {
+            opacity: 0.3;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #7b5d3e;
+            pointer-events: none;
+        }
+        .footer-message {
+            margin-top: 20px;
+            text-align: center;
+            color: #f1e2ca;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 760px) {
+            .category-grid, .price-grid {
+                gap: 8px;
+            }
+            .category-header {
+                font-size: 0.8rem;
+                padding: 10px 0;
+            }
+            .price-item {
+                font-size: 1.2rem;
+                padding: 12px 0;
+            }
+            .question-text {
+                font-size: 1.4rem;
+            }
+            .answer-area {
+                font-size: 1.2rem;
+            }
+            .show-btn, .back-btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <h1>🏕️ КВИЗ</h1>
+    <div class="top-bar">
+        <button class="reset-btn" id="resetGameBtn">⟳ ОБНОВИТЬ</button>
+    </div>
+
+    <!-- Шапка категорий -->
+    <div class="category-grid" id="categoryHeaders">
+        <div class="category-header">Что возьмём с собой в поход?</div>
+        <div class="category-header">Родной край</div>
+        <div class="category-header">Сказочный мир</div>
+        <div class="category-header">Юный турист</div>
+        <div class="category-header">Всё о природе</div>
+    </div>
+
+    <!-- Сетка цен (5x5) -->
+    <div class="price-grid" id="priceGrid"></div>
+
+    <!-- Панель вопроса -->
+    <div class="question-panel" id="questionPanel">
+        <div class="question-header">
+            <span class="category-label" id="currentCategoryLabel">Категория</span>
+            <span class="price-label" id="currentPriceLabel">100</span>
+        </div>
+        <div class="question-text" id="questionText">Выберите вопрос из сетки выше</div>
+        <div class="answer-area" id="answerArea">👀 Ответ появится здесь</div>
+        <div class="action-row">
+            <button class="show-btn" id="showAnswerBtn">📖 ПОКАЗАТЬ ОТВЕТ</button>
+            <button class="back-btn" id="backToGridBtn">⬅ НАЗАД К ВОПРОСАМ</button>
+        </div>
+    </div>
+    <div class="footer-message">✧ выберите ячейку, чтобы начать ✧</div>
+</div>
+
+<script>
+    (function(){
+        // -------------------------------------------------------------
+        // БАЗА ДАННЫХ (категория, цена, вопрос, ответ)
+        // -------------------------------------------------------------
+        const QUESTIONS = [
+            // 1. Что возьмём с собой в поход?
+            { category: 0, price: 100, question: "Это твой походный дом, спать тепло, уютно в нем.", answer: "Палатка" },
+            { category: 0, price: 200, question: "Все кастрюли с чайниками наш рюкзак вместить не смог. Суп сварганить и чаек нам поможет …", answer: "Котелок" },
+            { category: 0, price: 300, question: "Чем грести мы можем? Ложкой, сковородкой, поварешкой. Тем вот крупно повезло, у кого в руке …", answer: "Весло" },
+            { category: 0, price: 400, question: "За тобою он плетется, Хоть на месте остается.", answer: "След" },
+            { category: 0, price: 500, question: "Назовите 5 вещей, которые мы берём в поход (из списка): Спальник, Карта, Рюкзак, Аптечка, Коврик", answer: "Спальник, карта, рюкзак, аптечка, коврик" },
+
+            // 2. Родной край
+            { category: 1, price: 100, question: "В какой день мы отмечаем День Республики?", answer: "11 мая – День Республики" },
+            { category: 1, price: 200, question: "Появление на карте мира Донецка неразрывно связано с деятельностью одного британского предпринимателя. Назовите его.", answer: "Джон Джеймс Юз — британский промышленник, основатель Донецка (Юзовки)" },
+            { category: 1, price: 300, question: "Это ископаемое называют «чёрным золотом» и главным богатством Донбасса! О чем же мы говорим?", answer: "Уголь" },
+            { category: 1, price: 400, question: "Назовите первые 4 строки гимна Донецкой Народной Республики", answer: "Великий Донбасс – честь и гордость народа, Богатые недра, леса и поля… Наш край трудовой – наша жизнь и свобода, Навеки хранимая Богом земля!" },
+            { category: 1, price: 500, question: "Что символизируют цвета флага ДНР? (чёрный, синий, красный)", answer: "Чёрный — земля и уголь, Синий — дух народа и воды Азовского моря, Красный — кровь, пролитая за свободу." },
+
+            // 3. Сказочный мир
+            { category: 2, price: 100, question: "Кто говорил такие слова: 'Свет мой, зеркальце, скажи, Да всю правду доложи: Я ль на свете всех милее, Всех румяней и белее?'", answer: "Царица-мачеха (злая царица из «Сказки о мёртвой царевне»)" },
+            { category: 2, price: 200, question: "Кто ходил по цепи кругом в сказке Пушкина?", answer: "Кот" },
+            { category: 2, price: 300, question: "Кто в сказке А.С. Пушкина вышел из моря вместе с 33-мя богатырями?", answer: "Дядька Черномор" },
+            { category: 2, price: 400, question: "Что сделал старик, когда поймал золотую рыбку?", answer: "Отпустил в море" },
+            { category: 2, price: 500, question: "Из какой сказки эти предметы: яблоко, веревка, зеркало, золотой орех?", answer: "Яблоко, зеркало — «Сказка о мертвой царевне», веревка — «Сказка о попе», золотой орех — «Сказка о царе Салтане»" },
+
+            // 4. Юный турист
+            { category: 3, price: 100, question: "Назовите 5 видов туристического костра", answer: "Шалаш, колодец, тайга, звезда, нодья (или другие варианты)" },
+            { category: 3, price: 200, question: "Какие виды активного туризма бывают?", answer: "Пешеходный, водный, лыжный, горный" },
+            { category: 3, price: 300, question: "Почему сухие дрова горят лучше, чем сырые?", answer: "В сырых дровах много воды, часть тепла уходит на испарение, процесс горения слабее, мешает пар." },
+            { category: 3, price: 400, question: "Соотнесите узлы с названиями: (изображение) — Грейпвайн, Встречный, Встречная восьмерка, Прямой (рифовый).", answer: "1-Г, 2-В, 3-Б, 4-А" },
+            { category: 3, price: 500, question: "Назовите признаки артериального кровотечения.", answer: "Ярко-красная кровь, пульсирующая струя, интенсивное, не уменьшается при придавливании, локализация по ходу крупных артерий." },
+
+            // 5. Всё о природе
+            { category: 4, price: 100, question: "На какой стороне света растет мох?", answer: "На северной (в северном полушарии мох чаще растет с северной стороны деревьев)" },
+            { category: 4, price: 200, question: "Выберите съедобные грибы из списка: подосиновик, ложный шампиньон, подберёзовик, сморчок, поганки, ложный опёнок, вёшенка, ложная лисичка, шампиньон.", answer: "Подосиновик, подберёзовик, сморчок, вёшенка, шампиньон" },
+            { category: 4, price: 300, question: "Назовите правила поведения в лесу.", answer: "Не шуметь, не разорять гнёзда, не ломать ветки, тушить костёр, убирать мусор и т.д." },
+            { category: 4, price: 400, question: "Перечислите 5 лекарственных растений.", answer: "Одуванчик, берёза, смородина, подорожник, ромашка (или другие)" },
+            { category: 4, price: 500, question: "Назовите ещё 3 лекарственных растения (кроме одуванчика, берёзы, смородины).", answer: "Например: зверобой, мята, шиповник, крапива, тысячелистник." }
+        ];
+
+        // -------------------------------------------------------------
+        // СОСТОЯНИЕ
+        // -------------------------------------------------------------
+        // usedSet: храним строки "categoryIndex-price" например "0-100"
+        let usedSet = new Set();
+
+        // текущий выбранный вопрос (объект)
+        let currentQuestion = null;
+        // флаг: показан ли ответ
+        let isAnswerShown = false;
+
+        const priceGrid = document.getElementById('priceGrid');
+        const questionText = document.getElementById('questionText');
+        const answerArea = document.getElementById('answerArea');
+        const currentCategoryLabel = document.getElementById('currentCategoryLabel');
+        const currentPriceLabel = document.getElementById('currentPriceLabel');
+        const showAnswerBtn = document.getElementById('showAnswerBtn');
+        const backBtn = document.getElementById('backToGridBtn');
+        const resetBtn = document.getElementById('resetGameBtn');
+
+        // -------------------------------------------------------------
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // -------------------------------------------------------------
+        function buildGrid() {
+            priceGrid.innerHTML = '';
+            // 5 категорий (0..4), цены: 100,200,300,400,500
+            const prices = [100, 200, 300, 400, 500];
+            for (let cat = 0; cat < 5; cat++) {
+                for (let pIdx = 0; pIdx < prices.length; pIdx++) {
+                    const price = prices[pIdx];
+                    const key = `${cat}-${price}`;
+                    const cell = document.createElement('div');
+                    cell.className = 'price-item';
+                    if (usedSet.has(key)) {
+                        cell.classList.add('used');
+                    }
+                    cell.textContent = price;
+                    // data- атрибуты
+                    cell.dataset.category = cat;
+                    cell.dataset.price = price;
+                    cell.dataset.key = key;
+                    cell.addEventListener('click', onCellClick);
+                    priceGrid.appendChild(cell);
+                }
+            }
+        }
+
+        // Обработчик клика по ячейке
+        function onCellClick(e) {
+            const cell = e.currentTarget;
+            if (cell.classList.contains('used')) return;
+
+            const cat = parseInt(cell.dataset.category);
+            const price = parseInt(cell.dataset.price);
+            const key = cell.dataset.key;
+
+            // Найти вопрос в базе
+            const q = QUESTIONS.find(q => q.category === cat && q.price === price);
+            if (!q) return;
+
+            // если уже есть текущий вопрос и ответ показан, не даём выбрать новый пока не вернутся
+            // но можно разрешить, но лучше защитим: если ответ показан — напомним
+            if (isAnswerShown && currentQuestion) {
+                alert('Сначала вернитесь к вопросам (кнопка "Назад")');
+                return;
+            }
+
+            // Установить текущий вопрос
+            currentQuestion = q;
+            isAnswerShown = false;
+            // Отобразить вопрос, скрыть ответ
+            questionText.textContent = q.question;
+            answerArea.textContent = '👀 Нажмите «Показать ответ»';
+            currentCategoryLabel.textContent = getCategoryName(cat);
+            currentPriceLabel.textContent = price;
+
+            // Блокируем сетку (не даём кликать другие ячейки) — визуально не блокируем, но логика выше
+            // Кроме того, кнопки
+            showAnswerBtn.disabled = false;
+            backBtn.disabled = false;
+
+            // Отключаем клики по другим ячейкам? Лучше просто проверять флаг в onCellClick.
+            // Пользователь может выбрать другую ячейку — но мы запретим если isAnswerShown или currentQuestion не null?
+            // Сделаем так: если currentQuestion !== null и isAnswerShown === false, то можно поменять,
+            // но мы хотим чтобы при выборе нового обновлялось. Но если ответ не показан, пусть можно выбрать другой.
+            // Но для простоты: если ответ не показан, при клике на новую ячейку сбрасываем текущий вопрос.
+            // Реализуем в начале onCellClick: если currentQuestion && !isAnswerShown, то можно перезатереть, но 
+            // сбросим состояние ответа.
+            // Однако, пользователь может кликнуть на другую ячейку — и старый вопрос потеряется. 
+            // Это нормально, если он не показал ответ.
+            // Но мы также хотим, чтобы при клике на новую ячейку, если старый вопрос был с показанным ответом — запрещаем.
+            // Реализовано выше.
+        }
+
+        function getCategoryName(catIndex) {
+            const names = [
+                'Что возьмём с собой в поход?',
+                'Родной край',
+                'Сказочный мир',
+                'Юный турист',
+                'Всё о природе'
+            ];
+            return names[catIndex] || 'Категория';
+        }
+
+        // Показать ответ
+        function showAnswer() {
+            if (!currentQuestion) return;
+            if (isAnswerShown) return;
+            // Пометить вопрос как использованный
+            const key = `${currentQuestion.category}-${currentQuestion.price}`;
+            if (!usedSet.has(key)) {
+                usedSet.add(key);
+                // Обновить сетку (закрасить ячейку)
+                updateGridAfterUse(key);
+            }
+            // Отобразить ответ
+            answerArea.textContent = currentQuestion.answer;
+            isAnswerShown = true;
+            showAnswerBtn.disabled = true; // чтобы не нажимали повторно
+            // backBtn остаётся активным
+        }
+
+        function updateGridAfterUse(key) {
+            const cells = priceGrid.querySelectorAll('.price-item');
+            cells.forEach(cell => {
+                if (cell.dataset.key === key) {
+                    cell.classList.add('used');
+                }
+            });
+        }
+
+        // Вернуться к выбору вопроса
+        function backToGrid() {
+            // Если нет текущего вопроса, просто сбросим панель
+            if (!currentQuestion) {
+                resetPanelToDefault();
+                return;
+            }
+            // Сбросить панель
+            resetPanelToDefault();
+            // Снять выделение
+            currentQuestion = null;
+            isAnswerShown = false;
+            showAnswerBtn.disabled = false;
+            backBtn.disabled = false;
+        }
+
+        function resetPanelToDefault() {
+            questionText.textContent = 'Выберите вопрос из сетки выше';
+            answerArea.textContent = '👀 Ответ появится здесь';
+            currentCategoryLabel.textContent = 'Категория';
+            currentPriceLabel.textContent = '—';
+            showAnswerBtn.disabled = true;
+            // backBtn не блокируем, но можно сделать активной
+        }
+
+        // Сбросить всю игру
+        function resetGame() {
+            usedSet.clear();
+            currentQuestion = null;
+            isAnswerShown = false;
+            showAnswerBtn.disabled = true;
+            // Перестроить сетку
+            buildGrid();
+            resetPanelToDefault();
+            // также сбросим кнопки
+            backBtn.disabled = false;
+        }
+
+        // -------------------------------------------------------------
+        // ИНИЦИАЛИЗАЦИЯ
+        // -------------------------------------------------------------
+        function init() {
+            buildGrid();
+            resetPanelToDefault();
+            showAnswerBtn.disabled = true;
+            // События
+            showAnswerBtn.addEventListener('click', showAnswer);
+            backBtn.addEventListener('click', backToGrid);
+            resetBtn.addEventListener('click', resetGame);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
